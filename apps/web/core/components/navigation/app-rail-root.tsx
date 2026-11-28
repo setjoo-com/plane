@@ -33,6 +33,7 @@ export const AppRailRoot = observer(() => {
 
   return (
     <div
+      data-theme="dark"
       className="z-[26] h-full flex-shrink-0 bg-canvas transition-all duration-300 ease-in-out"
       style={{
         width: railWidth,

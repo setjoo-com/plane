@@ -23,6 +23,7 @@ export type DropdownButtonProps = {
   showTooltip: boolean;
   variant: TButtonVariants;
   renderToolTipByDefault?: boolean;
+  style?: React.CSSProperties;
 };
 
 type ButtonProps = {
@@ -33,6 +34,7 @@ type ButtonProps = {
   tooltipHeading: string;
   showTooltip: boolean;
   renderToolTipByDefault?: boolean;
+  style?: React.CSSProperties;
 };
 
 export function DropdownButton(props: DropdownButtonProps) {
@@ -45,6 +47,7 @@ export function DropdownButton(props: DropdownButtonProps) {
     tooltipHeading,
     showTooltip,
     variant,
+    style,
   } = props;
   const ButtonToRender: React.FC<ButtonProps> = BORDER_BUTTON_VARIANTS.includes(variant)
     ? BorderButton
@@ -60,6 +63,7 @@ export function DropdownButton(props: DropdownButtonProps) {
       tooltipHeading={tooltipHeading}
       showTooltip={showTooltip}
       renderToolTipByDefault={renderToolTipByDefault}
+      style={style}
     >
       {children}
     </ButtonToRender>
@@ -67,7 +71,8 @@ export function DropdownButton(props: DropdownButtonProps) {
 }
 
 function BorderButton(props: ButtonProps) {
-  const { children, className, isActive, tooltipContent, renderToolTipByDefault, tooltipHeading, showTooltip } = props;
+  const { children, className, isActive, tooltipContent, renderToolTipByDefault, tooltipHeading, showTooltip, style } =
+    props;
   const { isMobile } = usePlatformOS();
 
   return (
@@ -81,8 +86,9 @@ function BorderButton(props: ButtonProps) {
       <Button
         variant="ghost"
         size="sm"
+        style={style}
         className={cn(
-          "flex h-full w-full items-center justify-start gap-1.5 border-[0.5px] border-strong",
+          "flex h-full w-full items-center justify-start gap-1.5 rounded-full border-[0.5px] border-strong",
           {
             "bg-layer-transparent-active": isActive,
           },

@@ -8,6 +8,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
+import { Bell, BookText, Sparkles } from "lucide-react";
 import { PlaneNewIcon } from "@plane/propel/icons";
 import type { AppSidebarItemData } from "@/components/sidebar/sidebar-item";
 import { useWorkspacePaths } from "@/hooks/use-workspace-paths";
@@ -19,7 +20,7 @@ type WithDockItemsProps = {
 export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: React.ComponentType<P>) {
   const ComponentWithDockItems = observer(function ComponentWithDockItems(props: Omit<P, keyof WithDockItemsProps>) {
     const { workspaceSlug } = useParams();
-    const { isProjectsPath, isNotificationsPath } = useWorkspacePaths();
+    const { isProjectsPath, isNotificationsPath, isWikiPath, isAiPath } = useWorkspacePaths();
 
     const dockItems: (AppSidebarItemData & { shouldRender: boolean })[] = [
       {
@@ -27,6 +28,27 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
         icon: <PlaneNewIcon className="size-5" />,
         href: `/${workspaceSlug}/`,
         isActive: isProjectsPath && !isNotificationsPath,
+        shouldRender: true,
+      },
+      {
+        label: "Notifications",
+        icon: <Bell className="size-5" />,
+        href: `/${workspaceSlug}/notifications/`,
+        isActive: isNotificationsPath,
+        shouldRender: true,
+      },
+      {
+        label: "Wiki",
+        icon: <BookText className="size-5" />,
+        href: `/${workspaceSlug}/wiki/`,
+        isActive: isWikiPath,
+        shouldRender: true,
+      },
+      {
+        label: "AI",
+        icon: <Sparkles className="size-5" />,
+        href: `/${workspaceSlug}/pi-chat/`,
+        isActive: isAiPath,
         shouldRender: true,
       },
     ];
