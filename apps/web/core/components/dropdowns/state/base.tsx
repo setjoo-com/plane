@@ -173,6 +173,15 @@ export const WorkItemStateDropdownBase = observer(function WorkItemStateDropdown
             showTooltip={showTooltip}
             variant={buttonVariant}
             renderToolTipByDefault={renderByDefault}
+            style={
+              selectedState?.color
+                ? {
+                    backgroundColor: `color-mix(in srgb, ${selectedState.color} 16%, transparent)`,
+                    borderColor: `color-mix(in srgb, ${selectedState.color} 40%, transparent)`,
+                    color: selectedState.color,
+                  }
+                : undefined
+            }
           >
             {isInitializing ? (
               <Spinner className="h-3.5 w-3.5" />

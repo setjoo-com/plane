@@ -5,7 +5,7 @@
  */
 
 import * as React from "react";
-import { AlertCircle, Ban, SignalHigh, SignalLow, SignalMedium } from "lucide-react";
+import { Flag, FlagOff } from "lucide-react";
 import { cn } from "../utils";
 
 export type TIssuePriorities = "urgent" | "high" | "medium" | "low" | "none";
@@ -29,17 +29,9 @@ export function PriorityIcon(props: IPriorityIcon) {
     none: "bg-layer-2 text-priority-none border-priority-none",
   };
 
-  // get priority icon
-  const icons = {
-    urgent: AlertCircle,
-    high: SignalHigh,
-    medium: SignalMedium,
-    low: SignalLow,
-    none: Ban,
-  };
-  const Icon = icons[priority ?? "none"];
-
-  if (!Icon) return null;
+  // Every active priority is a filled flag (ClickUp's own signature for this property);
+  // "none" is the only outline/off state, same shape family so the set still reads as one icon.
+  const Icon = priority && priority !== "none" ? Flag : FlagOff;
 
   return (
     <>
@@ -51,21 +43,12 @@ export function PriorityIcon(props: IPriorityIcon) {
             containerClassName
           )}
         >
-          <Icon
-            size={size}
-            className={cn(
-              {
-                "translate-x-[0.0625rem]": priority === "high",
-                "translate-x-0.5": priority === "medium",
-                "translate-x-1": priority === "low",
-              },
-              className
-            )}
-          />
+          <Icon size={size} className={className} fill={priority && priority !== "none" ? "currentColor" : "none"} />
         </div>
       ) : (
         <Icon
           size={size}
+          fill={priority && priority !== "none" ? "currentColor" : "none"}
           className={cn(
             "flex-shrink-0",
             {
