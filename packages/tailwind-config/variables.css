@@ -162,19 +162,19 @@
     --neutral-1100: oklch(0.4377 0.0066 230.87);
     --neutral-1200: oklch(0.2378 0.0029 230.83);
     --neutral-black: oklch(0.1472 0.0034 230.83);
-    /* Brand colors */
-    --brand-100: oklch(0.9847 0.0117 26.99);
-    --brand-200: oklch(0.9715 0.0235 26.99);
-    --brand-300: oklch(0.9428 0.0481 26.99);
-    --brand-400: oklch(0.9008 0.0827 26.99);
-    --brand-500: oklch(0.8414 0.1335 26.99);
-    --brand-600: oklch(0.7649 0.1962 26.99);
-    --brand-700: oklch(0.6766 0.2347 26.99);
-    --brand-900: oklch(0.4347 0.1467 26.99);
-    --brand-1000: oklch(0.3399 0.1104 26.99);
-    --brand-1100: oklch(0.2626 0.0815 26.99);
-    --brand-1200: oklch(0.2093 0.0617 26.99);
-    --brand-default: oklch(0.4799 0.1632 26.99);
+    /* Brand colors (ClickUp-style violet) */
+    --brand-100: oklch(0.981 0.0054 297.73);
+    --brand-200: oklch(0.9421 0.0162 293.74);
+    --brand-300: oklch(0.8808 0.0343 293.03);
+    --brand-400: oklch(0.779 0.0639 293.01);
+    --brand-500: oklch(0.6978 0.0888 291.44);
+    --brand-600: oklch(0.6139 0.1164 290.19);
+    --brand-700: oklch(0.5527 0.1361 288.8);
+    --brand-900: oklch(0.42 0.1303 287.25);
+    --brand-1000: oklch(0.3617 0.1077 287.53);
+    --brand-1100: oklch(0.2861 0.0795 287.41);
+    --brand-1200: oklch(0.219 0.0552 288.93);
+    --brand-default: oklch(0.4895 0.157 286.65);
     /* Green/Success colors */
     --green-100: oklch(0.9819 0.0181 155.83);
     --green-200: oklch(0.9624 0.0434 156.74);
@@ -413,19 +413,19 @@
       --neutral-1100: oklch(0.8455 0.0035 230.72);
       --neutral-1200: oklch(0.9235 0.001733 230.6853);
       --neutral-white: oklch(0.9702 0 0);
-      /* Brand colors */
-      --brand-100: oklch(0.2029 0.0423 26.99);
-      --brand-200: oklch(0.2513 0.0589 26.99);
-      --brand-300: oklch(0.3208 0.0818 26.99);
-      --brand-400: oklch(0.4088 0.1095 26.99);
-      --brand-500: oklch(0.4511 0.1227 26.99);
-      --brand-700: oklch(0.7408 0.1414 26.99);
-      --brand-800: oklch(0.8318 0.0925 26.99);
-      --brand-900: oklch(0.8969 0.0565 26.99);
-      --brand-1000: oklch(0.9409 0.0323 26.99);
-      --brand-1100: oklch(0.9704 0.0161 26.99);
-      --brand-1200: oklch(0.9856 0.0070 26.99);
-      --brand-default: oklch(0.6311 0.1780 26.99);
+      /* Brand colors (ClickUp-style violet) */
+      --brand-100: oklch(0.219 0.0552 288.93);
+      --brand-200: oklch(0.2861 0.0795 287.41);
+      --brand-300: oklch(0.3617 0.1077 287.53);
+      --brand-400: oklch(0.42 0.1303 287.25);
+      --brand-500: oklch(0.4895 0.157 286.65);
+      --brand-700: oklch(0.6978 0.0888 291.44);
+      --brand-800: oklch(0.779 0.0639 293.01);
+      --brand-900: oklch(0.8808 0.0343 293.03);
+      --brand-1000: oklch(0.9421 0.0162 293.74);
+      --brand-1100: oklch(0.981 0.0054 297.73);
+      --brand-1200: oklch(0.9856 0.003 293);
+      --brand-default: oklch(0.6139 0.1164 290.19);
       /* Green colors */
       --green-100: oklch(0.2721 0.067322 152.52);
       --green-200: oklch(0.3935 0.0957 152.28);
